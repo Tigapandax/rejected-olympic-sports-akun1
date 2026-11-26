@@ -20,6 +20,8 @@ function gate(line: string): string | null {
   if (chars > LIMIT) return `entry is ${chars} characters, over the ${LIMIT} limit`;
   if (line.trim() !== line) return "entry has leading or trailing whitespace";
   if (line.includes("\n")) return "entry must be a single line";
+  if (!/\s/.test(line)) return "entry needs more than one word to be a sport";
+  if (!/[.!?]["']?$/.test(line)) return "entry must end with terminal punctuation";
   if (/[\u0000-\u001F\u007F]/.test(line)) return "entry contains a control character";
   return null;
 }
